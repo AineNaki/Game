@@ -2,6 +2,7 @@
 #define NOMINMAX
 
 #include "SFML/Graphics.hpp"
+#include <SFML/Audio.hpp>
 
 namespace RoguelikeEngine
 {
@@ -18,5 +19,7 @@ namespace RoguelikeEngine
 	private:
 		Engine();
 		~Engine() = default;
+
+		sf::Music backgroundMusic;
 	};
 }

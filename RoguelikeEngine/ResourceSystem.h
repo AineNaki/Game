@@ -11,7 +11,7 @@ namespace RoguelikeEngine
 	{
 	public:
 		static ResourceSystem* Instance();
-
+		// Textures
 		void LoadTexture(const std::string& name, std::string sourcePath, bool isSmooth = true);
 		const sf::Texture* GetTextureShared(const std::string& name) const;
 		sf::Texture* GetTextureCopy(const std::string& name) const;
@@ -23,11 +23,18 @@ namespace RoguelikeEngine
 		int GetTextureMapElementsCount(const std::string& name) const;
 		void DeleteSharedTextureMap(const std::string& name);
 
+		// Sounds 
+		void LoadSound(const std::string& name, const std::string& sourcePath);
+		const sf::SoundBuffer* GetSound(const std::string& name) const;
+		void DeleteSound(const std::string& name);
 		void Clear();
 
 	private:
 		std::map<std::string, sf::Texture*> textures;
 		std::map<std::string, std::vector<sf::Texture*>> textureMaps;
+
+		// Storage for sounds
+		std::map<std::string, sf::SoundBuffer*> sounds;
 
 		ResourceSystem() {}
 		~ResourceSystem() {}
@@ -37,5 +44,6 @@ namespace RoguelikeEngine
 
 		void DeleteAllTextures();
 		void DeleteAllTextureMaps();
+		void DeleteAllSounds();
 	};
 }

@@ -5,9 +5,14 @@
 #include "Text.h"
 #include "ThreeHitBlock.h"
 #include "randomizer.h"
+#include "ResourceSystem.h"
+#include "GameSettings.h" 
+
 
 #include <assert.h>
 #include <sstream>
+
+using namespace RoguelikeEngine;
 
 namespace Roguelike
 {
@@ -15,7 +20,7 @@ namespace Roguelike
 	{	
 		// Init game resources (terminate if error)
 		assert(font.loadFromFile(SETTINGS.FONTS_PATH + "Roboto-Regular.ttf"));
-		assert(gameOverSoundBuffer.loadFromFile(SETTINGS.SOUNDS_PATH + "Death.wav"));
+		ResourceSystem::Instance()->LoadSound("death", SETTINGS.SOUNDS_PATH + "Death.wav");
 
 		//factoriesInit
 		factories.emplace(BlockType::Simple, std::make_unique<SimpleBlockFactory>());
@@ -244,7 +249,14 @@ namespace Roguelike
 		else if (auto ball = std::dynamic_pointer_cast<Ball>(observable); ball)
 		{
 			if (ball->GetPosition().y > gameObjects.front()->GetRect().top) {
-				gameOverSound.play();
+				// Get sound from ResourceSystem and play it
+				const sf::SoundBuffer* deathBuffer = ResourceSystem::Instance()->GetSound("death");
+				if (deathBuffer)
+				{
+					sf::Sound deathSound;
+					deathSound.setBuffer(*deathBuffer);
+					deathSound.play();
+				}
 				Application::Instance().GetGame().LoseGame();
 			}
 		}

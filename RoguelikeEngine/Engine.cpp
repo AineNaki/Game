@@ -16,6 +16,19 @@ namespace RoguelikeEngine
 	{
 		unsigned int seed = (unsigned int)time(nullptr);
 		srand(seed);
+
+		//LoadBackground music
+
+		if (backgroundMusic.openFromFile("Resources/Music/background.ogg"))
+		{
+			backgroundMusic.setLoop(true);
+			backgroundMusic.setVolume(50.f);
+			backgroundMusic.play();
+	    }
+		else
+		{
+			std::cout << "Failed to load background music!" << std::endl;
+		}
 	}
 
 	void Engine::Run()

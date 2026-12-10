@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "ResourceSystem.h"
+#include <iostream>
 
 namespace RoguelikeEngine
 {
@@ -146,5 +147,61 @@ namespace RoguelikeEngine
 		{
 			DeleteSharedTextureMap(key);
 		}
+	}
+
+	// --- Sounds ---
+
+	void ResourceSystem::LoadSound(const std::string& name, const std::string& sourcePath)
+	{
+		if (sounds.find(name) != sounds.end())
+		{
+			return;
+		}
+
+		sf::SoundBuffer* newSound = new sf::SoundBuffer();
+		if (newSound->loadFromFile(sourcePath))
+		{
+
+			sounds.emplace(name, newSound);
+		}
+		else
+		{
+			// If loading failed, delete the allocated memory to prevent leaks
+			delete newSound;
+			std::cout << "Failed to load sound: " << sourcePath << std::endl;
+		}
+	}
+
+	const sf::SoundBuffer* ResourceSystem::GetSound(const std::string& name) const
+	{
+		auto it = sounds.find(name);
+		if (it != sounds.end())
+		{
+			return it->second;
+		}
+
+		// If sound not found, print error and return nullptr
+		std::cout << "Sound not found: " << name << std::endl;
+		return nullptr;
+	}
+
+	void ResourceSystem::DeleteSound(const std::string& name)
+	{
+		auto it = sounds.find(name);
+		if (it != sounds.end())
+		{
+			delete it->second; // Free memory
+			sounds.erase(it);
+		}
+	}
+
+	void ResourceSystem::DeleteAllSounds()
+	{
+		// Iterate through map and delete all sound buffers
+		for (auto& pair : sounds)
+		{
+			delete pair.second;
+		}
+		sounds.clear();
 	}
 }
